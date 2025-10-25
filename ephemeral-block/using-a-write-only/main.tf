@@ -19,8 +19,7 @@ terraform {
 }
 
 variable "region" {
-  type      = string
-  ephemeral = true
+  type = string
 }
 
 provider "aws" {
