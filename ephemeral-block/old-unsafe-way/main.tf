@@ -38,6 +38,12 @@ resource "aws_ssm_parameter" "this" {
   value = random_password.this.result
 }
 
-# Total times the "secret" string appears in the terraform state - 2
-# Once for each resource
+# To make things even worse, the data sources would be also stored in a state!
+# tflint-ignore: terraform_unused_declarations
+data "aws_ssm_parameter" "this" {
+  name = aws_ssm_parameter.this.name
+}
+
+# Total times the "secret" string appears in the terraform state - 3
+# Once for each resource and once for data source
 # Not good! Not safe!
